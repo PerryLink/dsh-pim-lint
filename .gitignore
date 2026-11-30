@@ -3,3 +3,4 @@ lib/
 pack.json
 *.tgz
 .env
+.tmp/
