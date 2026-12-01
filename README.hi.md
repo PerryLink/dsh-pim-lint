@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-hero-en-dark.webp">
-  <img src="docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="dsh-pim-lint बैनर: दाईं ओर synthetic catalog.csv की 12 में से 4 पंक्तियों का अंश; तीन समस्या-पंक्तियाँ issues[] कार्ड से जुड़ती हैं (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); नीचे GTIN-14 94006381333934 3·1 चेक-डिजिट रूलर के रूप में, चेक डिजिट 4, indicator 9 और variable_measure">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="dsh-pim-lint बैनर: दाईं ओर synthetic catalog.csv की 12 में से 4 पंक्तियों का अंश; तीन समस्या-पंक्तियाँ issues[] कार्ड से जुड़ती हैं (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); नीचे GTIN-14 94006381333934 3·1 चेक-डिजिट रूलर के रूप में, चेक डिजिट 4, indicator 9 और variable_measure">
 </picture>
 
 # dsh-pim-lint
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-pim-lint
 - **उपयुक्त नहीं**: बिना SKU या बारकोड वाले मुक्त-पाठ प्रोडक्ट विवरण; Tmall / JD / ERP से सीधा कनेक्शन (यह पैकेज किसी बाहरी सिस्टम से बात नहीं करता); GS1 पंजीकरण या चैनल समीक्षा का विकल्प बनना।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="dsh-pim-lint संरचना: दो चैनल। चैनल A catalog.csv को CSV गार्ड से गुज़ारता है (E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW सीधे throw, issues नहीं), फिर 12 पंक्तियाँ 4 फ़ील्ड × 7 नियम मैट्रिक्स में जाती हैं (SKU अनिवार्य/डुप्लिकेट, title अनिवार्य, GTIN अमान्य/डुप्लिकेट, price अमान्य/सटीकता) और SKU / फ़ील्ड / कोड वाली issues[] बनाती हैं। चैनल B GTIN-8/12/13/14 (फ़ॉर्मैट, पैकेजिंग इंडिकेटर, वेरिएबल मेज़र) और 18 अंकों वाला SSCC (फ़ॉर्मैट बनाम mod-10 चेकसम) जाँचता है। तीनों रिटर्न आकार मेमोरी में रहते हैं; R0, कोई लेखन नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="dsh-pim-lint संरचना: दो चैनल। चैनल A catalog.csv को CSV गार्ड से गुज़ारता है (E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW सीधे throw, issues नहीं), फिर 12 पंक्तियाँ 4 फ़ील्ड × 7 नियम मैट्रिक्स में जाती हैं (SKU अनिवार्य/डुप्लिकेट, title अनिवार्य, GTIN अमान्य/डुप्लिकेट, price अमान्य/सटीकता) और SKU / फ़ील्ड / कोड वाली issues[] बनाती हैं। चैनल B GTIN-8/12/13/14 (फ़ॉर्मैट, पैकेजिंग इंडिकेटर, वेरिएबल मेज़र) और 18 अंकों वाला SSCC (फ़ॉर्मैट बनाम mod-10 चेकसम) जाँचता है। तीनों रिटर्न आकार मेमोरी में रहते हैं; R0, कोई लेखन नहीं">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -140,11 +140,11 @@ dsh plugin --profile <profile> add dsh-pim-lint
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-pim-lint quickstart का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-pim-lint quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/quickstart.png)
 
 *12 सिंथेटिक कैटलॉग पंक्तियाँ → 8 समस्याएँ (3 डुप्लिकेट GTIN, 1 गलत चेक डिजिट, 1 डुप्लिकेट SKU, 1 खाली title, 1 ऋणात्मक कीमत, 1 कीमत प्रिसीज़न), साथ में एक GTIN-14 वेरिएबल-मेज़र कोड और एक गलत SSCC; गोल्डन फ़ाइल `samples/quickstart/expected/result.json` है, कमांड और हैश `screenshots.json` में।*
 
-![dsh-pim-lint quickstart का वास्तविक आउटपुट](docs/assets/dsh-pim-lint-demo.gif)
+![dsh-pim-lint quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 

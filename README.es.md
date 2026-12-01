@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-hero-en-dark.webp">
-  <img src="docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="Banner de dsh-pim-lint: a la derecha, un recorte de 4 de las 12 filas del catalog.csv sintético; tres filas con problemas conectan con tarjetas de issues[] (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); abajo, el GTIN-14 94006381333934 como regla de dígito de control 3·1, con dígito 4, indicator 9 y variable_measure">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="Banner de dsh-pim-lint: a la derecha, un recorte de 4 de las 12 filas del catalog.csv sintético; tres filas con problemas conectan con tarjetas de issues[] (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); abajo, el GTIN-14 94006381333934 como regla de dígito de control 3·1, con dígito 4, indicator 9 y variable_measure">
 </picture>
 
 # dsh-pim-lint
@@ -43,8 +43,8 @@ El primer tramo del dato maestro de producto: pasa un CSV de catálogo exportado
 - **No encaja**: descripciones de producto en texto libre sin SKU ni código de barras; una conexión directa con Tmall / JD / ERP (este paquete no habla con ningún sistema externo); sustituir un registro GS1 o una revisión de canal.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="Estructura de dsh-pim-lint: dos canales. El canal A pasa catalog.csv por el guardián CSV (E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW lanzan error, nunca son issues), luego 12 filas entran en una matriz de 4 campos × 7 reglas (SKU obligatorio/duplicado, title obligatorio, GTIN inválido/duplicado, price inválido/precisión) y producen issues[] con SKU / campo / código. El canal B comprueba un GTIN-8/12/13/14 (formato, indicador de empaque, medida variable) y un SSCC de 18 dígitos (formato frente a checksum mod-10). Las tres formas de retorno quedan en memoria; R0, sin escrituras">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="Estructura de dsh-pim-lint: dos canales. El canal A pasa catalog.csv por el guardián CSV (E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW lanzan error, nunca son issues), luego 12 filas entran en una matriz de 4 campos × 7 reglas (SKU obligatorio/duplicado, title obligatorio, GTIN inválido/duplicado, price inválido/precisión) y producen issues[] con SKU / campo / código. El canal B comprueba un GTIN-8/12/13/14 (formato, indicador de empaque, medida variable) y un SSCC de 18 dígitos (formato frente a checksum mod-10). Las tres formas de retorno quedan en memoria; R0, sin escrituras">
 </picture>
 
 ## Instalación en tres pasos
@@ -140,11 +140,11 @@ O ejecútalo tú mismo (ejecución real; la captura viene de este comando):
 node samples/quickstart/run.mjs --check
 ```
 
-![Salida real del quickstart de dsh-pim-lint](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-pim-lint](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/quickstart.png)
 
 *12 filas de catálogo sintético → 8 problemas (3 GTIN duplicados, 1 dígito de control erróneo, 1 SKU duplicado, 1 título ausente, 1 precio negativo, 1 precisión de precio), más un GTIN-14 de medida variable y un SSCC erróneo; el archivo dorado es `samples/quickstart/expected/result.json`, comando y hashes en `screenshots.json`.*
 
-![Salida real del quickstart de dsh-pim-lint](docs/assets/dsh-pim-lint-demo.gif)
+![Salida real del quickstart de dsh-pim-lint](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-demo.gif)
 
 *La versión animada de la misma ejecución.*
 

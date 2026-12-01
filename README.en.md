@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-hero-en-dark.webp">
-  <img src="docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="dsh-pim-lint banner: on the right, a 4-of-12-row crop of the synthetic catalog.csv; three issue rows connect to issues[] cards (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); below, the GTIN-14 94006381333934 as a 3·1 check-digit ruler with check digit 4, indicator 9 and variable_measure">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="dsh-pim-lint banner: on the right, a 4-of-12-row crop of the synthetic catalog.csv; three issue rows connect to issues[] cards (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); below, the GTIN-14 94006381333934 as a 3·1 check-digit ruler with check digit 4, indicator 9 and variable_measure">
 </picture>
 
 # dsh-pim-lint
@@ -43,8 +43,8 @@ The first mile of product master data: run a catalog CSV exported from a PIM / E
 - **Not a fit**: free-text product descriptions with no SKU or barcode; a direct connection to Tmall / JD / ERP (this package talks to no external system); replacing a GS1 registration or a channel review.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="dsh-pim-lint structure: two channels. Channel A sends catalog.csv through the CSV guard (E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW throw, never an issue), then 12 rows enter a 4-field × 7-rule matrix (SKU required/duplicate, title required, GTIN invalid/duplicate, price invalid/precision) and produce issues[] keyed by SKU / field / code. Channel B probes a GTIN-8/12/13/14 (format, packaging indicator, variable measure) and an 18-digit SSCC (format vs mod-10 checksum). All three return shapes stay in memory; R0, no writes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="dsh-pim-lint structure: two channels. Channel A sends catalog.csv through the CSV guard (E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW throw, never an issue), then 12 rows enter a 4-field × 7-rule matrix (SKU required/duplicate, title required, GTIN invalid/duplicate, price invalid/precision) and produce issues[] keyed by SKU / field / code. Channel B probes a GTIN-8/12/13/14 (format, packaging indicator, variable measure) and an 18-digit SSCC (format vs mod-10 checksum). All three return shapes stay in memory; R0, no writes">
 </picture>
 
 ## Three-step setup
@@ -140,11 +140,11 @@ Or run it yourself (a real run; the screenshot comes from this command):
 node samples/quickstart/run.mjs --check
 ```
 
-![Real dsh-pim-lint quickstart output](docs/assets/quickstart.png)
+![Real dsh-pim-lint quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/quickstart.png)
 
 *12 synthetic catalog rows → 8 issues (3 duplicate GTINs, 1 bad check digit, 1 duplicate SKU, 1 missing title, 1 negative price, 1 price precision), plus one GTIN-14 variable-measure code and one bad SSCC; the golden file is `samples/quickstart/expected/result.json`, command and hashes in `screenshots.json`.*
 
-![Real dsh-pim-lint quickstart output](docs/assets/dsh-pim-lint-demo.gif)
+![Real dsh-pim-lint quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-demo.gif)
 
 *The animated version of the same run.*
 

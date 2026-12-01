@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-pim-lint-hero-zh-light.webp" width="100%" alt="dsh-pim-lint 横幅：右侧是 12 行合成商品目录 catalog.csv 的 4 行节选，三行问题分别接到 issues[] 卡片（SKU-1004 / gtin / E_PIM_GTIN_INVALID、SKU-1005 / price / E_PIM_PRICE_PRECISION、SKU-1008 / title / E_PIM_TITLE_REQUIRED）；下方是 GTIN-14 94006381333934 的 3·1 加权校验位尺，校验位 4、indicator 9、variable_measure">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-zh-light.webp" width="100%" alt="dsh-pim-lint 横幅：右侧是 12 行合成商品目录 catalog.csv 的 4 行节选，三行问题分别接到 issues[] 卡片（SKU-1004 / gtin / E_PIM_GTIN_INVALID、SKU-1005 / price / E_PIM_PRICE_PRECISION、SKU-1008 / title / E_PIM_TITLE_REQUIRED）；下方是 GTIN-14 94006381333934 的 3·1 加权校验位尺，校验位 4、indicator 9、variable_measure">
 </picture>
 
 # dsh-pim-lint
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-pim-lint
 - **不适合**：没有 SKU 或条码的自由文本商品描述；直连天猫 / 京东 / ERP（本包不连外部系统）；替代 GS1 官方注册或渠道审核。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pim-lint-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="dsh-pim-lint 结构：两条通道。通道 A 把 catalog.csv 先过 CSV 守卫（E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW 直接 throw），12 行再进 4 字段 × 7 条规则的检查矩阵（SKU 必填/重复、title 必填、GTIN 非法/重复、price 非法/精度），产出 SKU / 字段 / 错误码的 issues[]；通道 B 用单码探针检查 GTIN-8/12/13/14（格式、包装指示位、变度量）与 18 位 SSCC（格式错与 mod-10 校验位错分开报）；三条返回值都只在内存，R0 不落盘">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-flow-v5-light.svg" width="100%" alt="dsh-pim-lint 结构：两条通道。通道 A 把 catalog.csv 先过 CSV 守卫（E_PIM_CSV_EMPTY / E_PIM_HEADER / E_PIM_CSV_ROW 直接 throw），12 行再进 4 字段 × 7 条规则的检查矩阵（SKU 必填/重复、title 必填、GTIN 非法/重复、price 非法/精度），产出 SKU / 字段 / 错误码的 issues[]；通道 B 用单码探针检查 GTIN-8/12/13/14（格式、包装指示位、变度量）与 18 位 SSCC（格式错与 mod-10 校验位错分开报）；三条返回值都只在内存，R0 不落盘">
 </picture>
 
 ## 三步上手
@@ -140,11 +140,11 @@ dsh plugin --profile <profile> add dsh-pim-lint
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-pim-lint quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-pim-lint quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/quickstart.png)
 
 *12 行合成目录 → 8 条问题（3 条重复 GTIN、1 条坏校验位、1 条重复 SKU、1 条缺标题、1 条负价、1 条价格精度），再核一个 GTIN-14 变度量码与一个坏 SSCC；金标为 `samples/quickstart/expected/result.json`，命令与哈希见 `screenshots.json`。*
 
-![dsh-pim-lint quickstart 真实运行输出](docs/assets/dsh-pim-lint-demo.gif)
+![dsh-pim-lint quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-demo.gif)
 
 *同一段真实运行的动图版本。*
 
