@@ -146,7 +146,7 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-pim-lint quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-demo.gif)
 
-*उसी असली रन का एनिमेटेड संस्करण।*
+*उसी इलस्ट्रेटिव मॉकअप का एनिमेटेड संस्करण।*
 
 सार्वजनिक/सिंथेटिक fixture स्वीकृति: `node scripts/acceptance.mjs` फिर चलाएँ; विवरण `ACCEPTANCE.csv` में लिखा जाता है (शब्दशः उद्धृत):
 

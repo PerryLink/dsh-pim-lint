@@ -124,7 +124,7 @@ Salida:
 
 - Lista de problemas en terminal: cada fila informa `SKU / campo / código de error` (por ejemplo `SKU-1004 / gtin / E_PIM_GTIN_INVALID`), más la estructura del GTIN y el resultado del SSCC.
 - Nada en disco: las cuatro herramientas son de solo lectura (R0) y no escriben ni `$DSH_HOME` ni tu CSV.
-- Archivo dorado: `samples/quickstart/expected/result.json`, producido por una ejecución real.
+- Archivo dorado: `samples/quickstart/expected/result.json`, producido por una mockup ilustrativo (salida real renderizada).
 
 ### Ejemplos
 
@@ -134,7 +134,7 @@ Copia este prompt tal cual (el prompt de demostración de `package.json`):
 我有一份商品目录 CSV，帮我查重复 SKU、GTIN 校验位和价格精度，把问题按 SKU 列出来。
 ```
 
-O ejecútalo tú mismo (ejecución real; la captura viene de este comando):
+O ejecútalo tú mismo (mockup ilustrativo (salida real renderizada); la captura viene de este comando):
 
 ```sh
 node samples/quickstart/run.mjs --check
