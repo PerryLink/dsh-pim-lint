@@ -33,5 +33,35 @@
     "alt": "dsh-pim-lint second capability run",
     "caption": "Illustrative mockup: rendered from command: node --test test/sscc.test.mjs — 3 tests passed, 0 failed (SSCC 18-digit mod-10 check per the GS1 General Specifications.) Run 2026-11-01; rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-pim-lint-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-pim-lint real tool-result card: the pim_validate call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the pim_validate tool result from a fixture session built with the plugin's real outputs — pim_validate on samples/quickstart/input/catalog.csv (12 rows, 8 issues), then pim_gtin_structure (94006381333934 GTIN-14 ok), pim_gtin_check (4006381333932 invalid) and pim_sscc_check (106141410004150000 ok). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:59:35.482Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-o/toolview-pim-20261213/session.v4.jsonl",
+    "session_id": "toolview-pim-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-o/scripts/capture-real-v3.mjs <token-url-file> toolview-pim-20261213 pim_validate docs/assets/dsh-pim-lint-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"pim_validate\"]",
+      "card_state_ok": "[data-tool=\"pim_validate\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"pim_validate\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 4 real tool calls (pim_validate → pim_gtin_structure → pim_gtin_check → pim_sscc_check); the capture expands the single [data-tool=\"pim_validate\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"pim_validate\" and the real 12-row CSV input (\"sku,title,gtin,price\", SKU-1001 …)",
+      "output section is the tool's real render() text: \"pim rows=12 issues=8\"",
+      "the same fixture session contains the real outputs \"94006381333934 GTIN-14 ok\", \"4006381333932 invalid\" and \"106141410004150000 ok\"",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "2770437c1e3600f727df4346feb58f89de6bf2e2ef82258a078b72c442fb00b2",
+    "image_bytes": 123784
   }
 ]

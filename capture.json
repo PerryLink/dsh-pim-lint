@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-pim-lint",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check",
+    "pnpm test"
+  ],
+  "renderer": "scripts/gen-readme-assets.py + scripts/capture-real-v3.mjs",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-pim-lint-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:59:35.482Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-pim-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-o/toolview-pim-20261213/session.v4.jsonl",
+      "tool": "pim_validate",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-o/spec-dsh-pim-lint.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-o/scripts/capture-real-v3.mjs <token-url-file> toolview-pim-20261213 pim_validate docs/assets/dsh-pim-lint-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"pim_validate\"]",
+        "card_state_ok": "[data-tool=\"pim_validate\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"pim_validate\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 4 real tool calls (pim_validate → pim_gtin_structure → pim_gtin_check → pim_sscc_check); the capture expands the single [data-tool=\"pim_validate\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"pim_validate\" and the real 12-row CSV input (\"sku,title,gtin,price\", SKU-1001 …)",
+        "output section is the tool's real render() text: \"pim rows=12 issues=8\"",
+        "the same fixture session contains the real outputs \"94006381333934 GTIN-14 ok\", \"4006381333932 invalid\" and \"106141410004150000 ok\"",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "2770437c1e3600f727df4346feb58f89de6bf2e2ef82258a078b72c442fb00b2",
+      "image_bytes": 123784,
+      "alt": "dsh-pim-lint real tool-result card: the pim_validate call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the pim_validate tool result from a fixture session built with the plugin's real outputs — pim_validate on samples/quickstart/input/catalog.csv (12 rows, 8 issues), then pim_gtin_structure (94006381333934 GTIN-14 ok), pim_gtin_check (4006381333932 invalid) and pim_sscc_check (106141410004150000 ok). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-pim-lint-tool-card-2026-12-13.png"
+}

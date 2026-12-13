@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-zh-light.webp" width="100%" alt="dsh-pim-lint 横幅：右侧是 12 行合成商品目录 catalog.csv 的 4 行节选，三行问题分别接到 issues[] 卡片（SKU-1004 / gtin / E_PIM_GTIN_INVALID、SKU-1005 / price / E_PIM_PRICE_PRECISION、SKU-1008 / title / E_PIM_TITLE_REQUIRED）；下方是 GTIN-14 94006381333934 的 3·1 加权校验位尺，校验位 4、indicator 9、variable_measure">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-tool-card-2026-12-13.png" width="100%" alt="dsh-pim-lint 真实工具结果卡片：DeepSeek Harness Web UI 中 pim_validate 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>pim_validate</code> 工具结果的真实渲染——输入是 <code>samples/quickstart/input/catalog.csv</code> 的 12 行合成商品目录，输出是工具真实返回的 <code>pim rows=12 issues=8</code>；同一轮里还能看到真实调用的 <code>pim_gtin_structure</code>（94006381333934 GTIN-14 ok）、<code>pim_gtin_check</code>（4006381333932 invalid）与 <code>pim_sscc_check</code>（106141410004150000 ok）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-pim-lint
 
@@ -301,7 +300,9 @@ node scripts/acceptance.mjs                                 # 单独重跑公开
 node samples/quickstart/run.mjs --check                     # 合成样例对照金标，应输出 quickstart ok
 ```
 
-当前版本 `0.2.7`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 共 11 个用例、5 个文件全绿（`pim.test.mjs` 5 个、`sscc.test.mjs` 3 个、`plugin-smoke.test.mjs` 1 个、`quickstart.test.mjs` 1 个、`tool-name-wire.test.mjs` 1 个；`pnpm test` 已内置构建）。目录布局：TypeScript 源码在 `src/`（`src/core/pim.ts` 是 CSV 解析、GTIN 与 SSCC 校验；`src/plugin/` 是宿主面与工具注册），构建产物在 `lib/`（gitignore，npm 包内才有），合成样例在 `samples/quickstart/`，验收记录在 `evidence/`，配图在 `docs/assets/`。开头的 hero 与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 1440×576 深浅双语 hero，手写 SVG 出 1100×660 结构图；五语共用），可重复执行：`python scripts/gen-readme-assets.py`。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-pim-lint-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+
+当前版本 `0.2.9`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 共 11 个用例、5 个文件全绿（`pim.test.mjs` 5 个、`sscc.test.mjs` 3 个、`plugin-smoke.test.mjs` 1 个、`quickstart.test.mjs` 1 个、`tool-name-wire.test.mjs` 1 个；`pnpm test` 已内置构建）。目录布局：TypeScript 源码在 `src/`（`src/core/pim.ts` 是 CSV 解析、GTIN 与 SSCC 校验；`src/plugin/` 是宿主面与工具注册），构建产物在 `lib/`（gitignore，npm 包内才有），合成样例在 `samples/quickstart/`，验收记录在 `evidence/`，配图在 `docs/assets/`。开头的 hero 与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 1440×576 深浅双语 hero，手写 SVG 出 1100×660 结构图；五语共用），可重复执行：`python scripts/gen-readme-assets.py`。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `pim`, `gtin`, `perrylink`, `catalog`, `lint`
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-hero-en-light.webp" width="100%" alt="dsh-pim-lint बैनर: दाईं ओर synthetic catalog.csv की 12 में से 4 पंक्तियों का अंश; तीन समस्या-पंक्तियाँ issues[] कार्ड से जुड़ती हैं (SKU-1004 / gtin / E_PIM_GTIN_INVALID, SKU-1005 / price / E_PIM_PRICE_PRECISION, SKU-1008 / title / E_PIM_TITLE_REQUIRED); नीचे GTIN-14 94006381333934 3·1 चेक-डिजिट रूलर के रूप में, चेक डिजिट 4, indicator 9 और variable_measure">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-pim-lint/main/docs/assets/dsh-pim-lint-tool-card-2026-12-13.png" width="100%" alt="dsh-pim-lint का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में pim_validate कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>pim_validate</code> टूल-परिणाम का Web UI रेंडर — इनपुट में 12 पंक्तियों वाला सिंथेटिक कैटलॉग <code>samples/quickstart/input/catalog.csv</code> और आउटपुट में टूल का वास्तविक <code>pim rows=12 issues=8</code>; उसी टर्न में <code>pim_gtin_structure</code> (94006381333934 GTIN-14 ok), <code>pim_gtin_check</code> (4006381333932 invalid) और <code>pim_sscc_check</code> (106141410004150000 ok) की वास्तविक कॉलें भी दिखती हैं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-pim-lint
 
@@ -301,7 +300,9 @@ node scripts/acceptance.mjs                                 # सार्वज
 node samples/quickstart/run.mjs --check                     # गोल्डन फ़ाइल से सैंपल मिलान; quickstart ok प्रिंट होना चाहिए
 ```
 
-मौजूदा संस्करण `0.2.1` (`package.json` के अनुरूप)। टेस्ट: `node --test test/*.test.mjs` 5 फ़ाइलों में 11 केस के साथ हरा (`pim.test.mjs` 5, `sscc.test.mjs` 3, `plugin-smoke.test.mjs` 1, `quickstart.test.mjs` 1, `tool-name-wire.test.mjs` 1; `pnpm test` में बिल्ड पहले से शामिल है)। संरचना: TypeScript सोर्स `src/` में (`src/core/pim.ts` में CSV पार्सिंग और GTIN व SSCC जाँच; `src/plugin/` होस्ट फ़ेस और टूल रजिस्ट्रेशन), बिल्ड आउटपुट `lib/` में (gitignore; केवल npm पैकेज में जाता है), सिंथेटिक सैंपल `samples/quickstart/` में, स्वीकृति रिकॉर्ड `evidence/` में और चित्र `docs/assets/` में। शुरुआती hero और संरचना डायग्राम [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow 1440×576 के zh/en light/dark hero बनाता है; हाथ से लिखा SVG 1100×660 का संरचना डायग्राम बनाता है; पाँचों भाषाओं में साझा) और `python scripts/gen-readme-assets.py` से दोबारा चलाए जा सकते हैं।
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-pim-lint-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+
+मौजूदा संस्करण `0.2.9` (`package.json` के अनुरूप)। टेस्ट: `node --test test/*.test.mjs` 5 फ़ाइलों में 11 केस के साथ हरा (`pim.test.mjs` 5, `sscc.test.mjs` 3, `plugin-smoke.test.mjs` 1, `quickstart.test.mjs` 1, `tool-name-wire.test.mjs` 1; `pnpm test` में बिल्ड पहले से शामिल है)। संरचना: TypeScript सोर्स `src/` में (`src/core/pim.ts` में CSV पार्सिंग और GTIN व SSCC जाँच; `src/plugin/` होस्ट फ़ेस और टूल रजिस्ट्रेशन), बिल्ड आउटपुट `lib/` में (gitignore; केवल npm पैकेज में जाता है), सिंथेटिक सैंपल `samples/quickstart/` में, स्वीकृति रिकॉर्ड `evidence/` में और चित्र `docs/assets/` में। शुरुआती hero और संरचना डायग्राम [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow 1440×576 के zh/en light/dark hero बनाता है; हाथ से लिखा SVG 1100×660 का संरचना डायग्राम बनाता है; पाँचों भाषाओं में साझा) और `python scripts/gen-readme-assets.py` से दोबारा चलाए जा सकते हैं।
 
 विषय: `deepseek-harness`, `dsh`, `dsh-plugin`, `pim`, `gtin`, `perrylink`, `catalog`, `lint`
 

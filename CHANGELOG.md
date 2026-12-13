@@ -41,6 +41,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-pim-lint-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `pim_validate` / `pim_gtin_structure` / `pim_gtin_check` / `pim_sscc_check` output on `samples/quickstart/input/catalog.csv` (12 rows, 8 issues; GTIN-14 94006381333934 ok; 4006381333932 invalid; SSCC 106141410004150000 ok). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.9 (the Spanish / Portuguese / Hindi lines were stale at 0.2.1). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed
