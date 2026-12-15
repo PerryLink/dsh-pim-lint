@@ -36,12 +36,15 @@ Requires:  Python 3.10+ with Pillow; Windows fonts msyh.ttc / msyhbd.ttc /
 """
 from __future__ import annotations
 
+import json
 import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 
 FONT_CJK = r"C:\Windows\Fonts\msyh.ttc"
 FONT_CJK_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
@@ -529,7 +532,7 @@ def flow_svg(skin_name):
     p.append(T(44, 84, "整表逐行扫描 ↔ 单码探针：两条通道，同一套 GS1 算术；"
                        "结果只在内存。", 15, s["sub"], family=SANS))
     p.append(R(844, 34, 212, 28, s["accent_soft"], rx=14))
-    p.append(T(950, 53, "v0.2.1 · R0 · 本地", 12, s["accent"],
+    p.append(T(950, 53, f"v{PACKAGE_VERSION} · R0 · 本地", 12, s["accent"],
                family=SANS, anchor="middle", weight="700"))
     p.append(f'<line x1="44" y1="104" x2="1056" y2="104" stroke="{s["grid"]}" '
              f'stroke-width="1.4"/>')
