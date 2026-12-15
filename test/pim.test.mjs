@@ -42,3 +42,9 @@ test('duplicate GTIN and over-precise price are reported', async () => {
   assert.ok(r.issues.some((i) => i.code === 'E_PIM_PRICE_PRECISION' && i.sku === 'B'))
   assert.equal(r.issues.filter((i) => i.code === 'E_PIM_GTIN_DUPLICATE').length, 1)
 })
+
+test('quoted multiline titles and BOM are accepted', async () => {
+  const r = await tools['pim_validate'].execute({ csv_text: '\uFEFFsku,title,gtin,price\nA,"Widget\nDeluxe",4006381333931,9.99\n' }, exec)
+  assert.equal(r.rows, 1)
+  assert.equal(r.issues.length, 0)
+})

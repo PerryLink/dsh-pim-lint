@@ -15,10 +15,10 @@ Un lint de catálogo PIM puramente local para DeepSeek Harness: lee un CSV UTF-8
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-pim-lint?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pim-lint)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-pim-lint/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pim-lint/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-pim-lint?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pim-lint/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-pim-lint?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pim-lint)
@@ -200,7 +200,7 @@ Los tres errores de nivel CSV se lanzan con la misma forma: una frase llana, el 
 <details>
 <summary>No se instala, ¿y ahora qué?</summary>
 
-Comprueba que DSH sea `>=0.2.1-rc.3 <0.4.0` y Node `>=24.9 <25` (ver «Compatibilidad») y reintenta `dsh plugin --profile <profile> add dsh-pim-lint`; si sigue fallando, lee el punto 1 de [TROUBLESHOOTING.md](TROUBLESHOOTING.md) y abre un issue con la versión del paquete, una entrada sintética mínima y el error completo.
+Comprueba que DSH sea `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` y Node `>=24.9.0 <25` (ver «Compatibilidad») y reintenta `dsh plugin --profile <profile> add dsh-pim-lint`; si sigue fallando, lee el punto 1 de [TROUBLESHOOTING.md](TROUBLESHOOTING.md) y abre un issue con la versión del paquete, una entrada sintética mínima y el error completo.
 
 </details>
 
@@ -265,7 +265,7 @@ No. Herramientas, muestras y aceptación se ejecutan en local; el código fuente
 
 | Dimensión | Estado |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` en `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` en `package.json`) |
 | Node | `>=24.9.0 <25` (coincide con el Node 24 que usa CI) |
 | Plataforma | Donde corra DSH; solo archivos locales |
 | Datos | Sin red, sin llamada a modelo, sin subidas |
@@ -293,7 +293,7 @@ Cada verificador es un paquete aparte con su propio paquete de reglas y versión
 ## Desarrollo
 
 ```sh
-pnpm install --frozen-lockfile                              # node >=24.9 <25
+pnpm install --frozen-lockfile                              # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test      # build tsc + lint + typecheck + 11 casos node --test
 pnpm gate                                                   # node scripts/gate.mjs: repite la aceptación y verifica ACCEPTANCE.csv
 node scripts/acceptance.mjs                                 # repetir la aceptación pública/sintética, escribe evidence/ y ACCEPTANCE.csv

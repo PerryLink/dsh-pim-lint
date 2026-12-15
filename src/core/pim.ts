@@ -71,15 +71,56 @@ export function gtinInfo(raw: string): GtinInfo {
   return { gtin: raw, valid, format, indicator, variable_measure: indicator === 9 }
 }
 
+/** RFC 4180 CSV reader (quoted commas/newlines, doubled quotes, BOM and CRLF). */
+function parseCsvRows(text: string): string[][] {
+  const source = text.replace(/^\uFEFF/, '')
+  const rows: string[][] = []
+  let row: string[] = []
+  let field = ''
+  let quoted = false
+  let quoteClosed = false
+  for (let i = 0; i < source.length; i += 1) {
+    const ch = source[i]!
+    if (quoted) {
+      if (ch === '"') {
+        if (source[i + 1] === '"') { field += '"'; i += 1 } else { quoted = false; quoteClosed = true }
+      } else field += ch
+      continue
+    }
+    if (quoteClosed && ch !== ',' && ch !== '\r' && ch !== '\n') {
+      throw new PimError('E_PIM_CSV_ROW', 'characters after closing quote')
+    }
+    if (ch === '"') {
+      if (field.trim() !== '') throw new PimError('E_PIM_CSV_ROW', 'unexpected quote inside field')
+      field = ''
+      quoted = true
+      continue
+    }
+    if (ch === ',') { row.push(field.trim()); field = ''; quoteClosed = false; continue }
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && source[i + 1] === '\n') i += 1
+      row.push(field.trim()); field = ''; quoteClosed = false
+      if (!(row.length === 1 && row[0] === '')) rows.push(row)
+      row = []
+      continue
+    }
+    field += ch
+  }
+  if (quoted) throw new PimError('E_PIM_CSV_ROW', 'unterminated quoted field')
+  if (field !== '' || row.length > 0) {
+    row.push(field.trim())
+    if (!(row.length === 1 && row[0] === '')) rows.push(row)
+  }
+  return rows
+}
+
 export function parseCsv(text: string): PimRow[] {
-  const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/).filter((line) => line.trim() !== '')
-  if (lines.length < 2) throw new PimError('E_PIM_CSV_EMPTY')
-  const header = splitLine(lines[0]!).map((h) => h.toLowerCase())
+  const rows = parseCsvRows(text)
+  if (rows.length < 2) throw new PimError('E_PIM_CSV_EMPTY')
+  const header = rows[0]!.map((h) => h.toLowerCase())
   const idx = (name: string) => header.indexOf(name)
   for (const field of ['sku', 'title', 'gtin', 'price']) if (idx(field) < 0) throw new PimError('E_PIM_HEADER', field)
-  return lines.slice(1).map((line, rowIndex) => {
-    const cells = splitLine(line)
-    // A hand-edited CSV can shift every column after a missing comma; refuse it instead of guessing.
+  return rows.slice(1).map((cells, rowIndex) => {
     if (cells.length !== header.length) throw new PimError('E_PIM_CSV_ROW', `row ${rowIndex + 2}: expected ${header.length}, got ${cells.length}`)
     return { sku: cells[idx('sku')] ?? '', title: cells[idx('title')] ?? '', gtin: cells[idx('gtin')] ?? '', price: cells[idx('price')] ?? '' }
   })
