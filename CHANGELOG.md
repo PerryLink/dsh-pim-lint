@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.10] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups, asset refresh, and release metadata alignment; DSH 0.3.x compatibility documentation.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking
@@ -38,8 +46,6 @@
 ### Added
 
 - SSCC check tool: SSCC validation (18 digits, GS1 mod-10 check digit) with distinct format and checksum codes. Verified by `node --test test/*.test.mjs` (8/8).
-
-## [Unreleased]
 
 ## [0.2.9] - 2026-12-13
 

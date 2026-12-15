@@ -1,6 +1,6 @@
 {
   "name": "dsh-pim-lint",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "PIM catalog lint: required fields, duplicate SKU, GTIN check digit and price.",
   "type": "module",
   "main": "./lib/plugin/index.js",
