@@ -34,6 +34,8 @@ Verifique o registro e execute a verificação sintética de início rápido inc
 
 ```bash
 dsh --profile <profile> --dump-config | grep dsh-pim-lint
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-pim-lint
 node samples/quickstart/run.mjs --check
 ```
 

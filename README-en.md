@@ -33,11 +33,14 @@ dsh plugin --profile <profile> add dsh-pim-lint
 Verify registration and run the bundled synthetic quickstart check:
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-pim-lint
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-pim-lint
 node samples/quickstart/run.mjs --check
 ```
 
-Then ask your DSH agent to validate a catalog CSV for duplicate SKUs, GTIN check digits, and price precision.
+**First-run chat prompt:** *"Validate this product catalog CSV with `pim_validate` for duplicate SKUs, GTIN check digits, and 2-decimal price precision, grouping issues by SKU."*
 
 ## Core Capabilities
 

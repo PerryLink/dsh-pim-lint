@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add dsh-pim-lint
 确认已注册并运行随包合成样例自检（12 行目录 + 2 条单码）：
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-pim-lint
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-pim-lint
 node samples/quickstart/run.mjs --check
 ```
 

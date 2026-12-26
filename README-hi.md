@@ -34,6 +34,8 @@ dsh plugin --profile <profile> add dsh-pim-lint
 
 ```bash
 dsh --profile <profile> --dump-config | grep dsh-pim-lint
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-pim-lint
 node samples/quickstart/run.mjs --check
 ```
 
