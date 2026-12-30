@@ -3,6 +3,8 @@ import { createTools } from './tools.js'
 export const name = 'dsh-pim-lint'
 export const inject = ['tools']
 export async function apply(ctx: Context): Promise<void> {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const registerTools = () => {
     const disposers = createTools().map((tool) => ctx.tools.register(tool))
     return () => {
