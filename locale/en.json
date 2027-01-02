@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "PIM catalog lint",
-    "description": "Catch duplicate SKUs, broken GTIN check digits, and malformed prices before the catalog goes live."
+    "description": "Catch duplicate SKUs, broken GTIN check digits, and malformed prices before the catalog goes live.",
+    "detail": "docs/MARKET-en.md"
   }
 }

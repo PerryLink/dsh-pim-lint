@@ -2,14 +2,14 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md) | [简体中文](README.md) | हिन्दी
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **DeepSeek Harness के लिए शुद्ध स्थानीय PIM कैटलॉग CSV लिंटर — प्रकाशन से पहले आवश्यक कॉलम, डुप्लिकेट SKU, डुप्लिकेट GTIN, GS1 चेक अंक, SSCC और मूल्य सटीकता की जाँच करता है।**
 
 ![dsh-pim-lint real tool card rendered in the DeepSeek Harness Web UI](docs/assets/dsh-pim-lint-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Local read-only (R0)
+DSH `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Local read-only (R0)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
